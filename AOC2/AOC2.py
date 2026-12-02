@@ -1,5 +1,6 @@
-cesta = ['r', 'o', 'y', 'g', 'b', 'v']
-pocty = []
+cesta = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v']
+posledni_pole = 'r'
+aktualni_index = 0
 trasa = 0
 
 with open("input.txt", "r", encoding="utf-8") as soubor:
@@ -8,9 +9,17 @@ with open("input.txt", "r", encoding="utf-8") as soubor:
 
 pismena = list(text)
 
-for pismeno in cesta:
-    pocty.append(pismena.count(pismeno))
-print(pocty)
+for key in pismena:
+    aktualni_index = cesta.index(posledni_pole)
 
-pocty = pocty[0]*6 + 5 + (pocty[5]-1)*6 + 5 + (pocty[4]-1)*6 + 5 + (pocty[3]-1)*6 + 5 + (pocty[2]-1)*6 + 5 + (pocty[1]-1)*6 # XDDDD
-print(pocty) 
+    for i in range(aktualni_index + 1, len(cesta)):
+        if cesta[i] == key:
+            index_dalsi = i
+            #print(aktualni_index)
+            #print(index_dalsi)
+
+            trasa += index_dalsi - aktualni_index
+            posledni_pole = key
+            break
+
+print(trasa)
